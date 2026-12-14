@@ -10,7 +10,9 @@ license_link: LICENSE
 **Affiliation:** Wirkung Inc. (`wirku.ng`)  
 **Contact / Commercial Licensing:** `david@wirku.ng`  
 **License:** `PolyForm-Noncommercial-1.0.0` (see [`LICENSE`](LICENSE))  
-**Monograph:** [`paper/HOEC.pdf`](paper/HOEC.pdf) (17 pages, 5 standalone TikZ vector figures)
+**Monograph:** [`paper/HOEC.pdf`](paper/HOEC.pdf) (17 pages, 5 standalone TikZ vector figures)  
+**Zenodo Preprint DOI (CERN):** [`10.5281/zenodo.25182471`](https://doi.org/10.5281/zenodo.25182471)  
+**Zenodo Archive DOI (CERN):** [`10.5281/zenodo.25182473`](https://doi.org/10.5281/zenodo.25182473)
 
 `hoec` provides a standalone C11 Zero-FP (`HW_FP === 0`, `BLAS === 0`) library uniting three constructive algebraic species and their verified transformation morphisms: exact $64\times 64$ prime-field 2D Number-Theoretic Transform holographic lenses over $\mathbb{F}_{998244353}$ (`HOEC2_NTT64`), rational Q24 Mobius hyperbolic usage-attention coupled to the order-2 `Usage-105` structural router (`MobiusUsage105`), and the three-head `RoterPunkt_OP30` online predictor with anti-Zeno phase-jump escape, SHA-256 Copy-on-Write shadow-to-live commits, and `GF(2)` Jacobian rank certification.
 

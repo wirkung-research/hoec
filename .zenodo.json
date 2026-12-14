@@ -1,0 +1,46 @@
+{
+  "title": "hoec (v1.0.0 Clean-Room Archive): Zero-Float C11 64x64 2D-NTT Holographic Operator Error Correction, Rational Mobius Usage-Attention, Usage-105, and Roter Punkt / OP30",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-14",
+  "access_right": "open",
+  "license": "polyform-noncommercial-1.0.0",
+  "creators": [
+    {
+      "name": "Foss, David Tom",
+      "affiliation": "Wirkung Inc.",
+      "orcid": "0009-0004-0289-7154"
+    }
+  ],
+  "description": "Standalone zero-float C11 substrate (HW_FP=0, BLAS=0) accompanied by a 103-clause proof architecture covering three exact integer mechanisms: Species S1 (HOEC2_NTT64 exact length-64 2D Number-Theoretic Transform over F_998244353 with 512/512 zero-ULP convolution and deconvolution round trips vs nonzero sinusoidal drift), Species S2 (Usage-105 context coder recovering 8,856 atoms with zero mismatches paired with Q24 Rational Mobius Usage-Attention enforcing strict unit-interval bounds without exp/softmax), and Species S3 (Roter Punkt anti-Zeno jump escape and OP30 Copy-on-Write shadow/live transactions guarded by an exact binary Jacobian rank oracle and tamper rejection), coupled via three verified C11 bridges. Companion monograph preprint DOI: https://doi.org/10.5281/zenodo.25182471. GitHub: https://github.com/wirkung-research/hoec | Hugging Face: https://huggingface.co/wirkung/hoec. License: PolyForm Noncommercial License 1.0.0 (polyform-noncommercial-1.0.0). Commercial licensing: david@wirku.ng.",
+  "keywords": [
+    "HOEC",
+    "2D Number-Theoretic Transform",
+    "Rational Mobius Usage-Attention",
+    "Usage-105",
+    "Roter Punkt anti-Zeno",
+    "OP30 Copy-on-Write",
+    "zero-float C11",
+    "Wirkung Inc."
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25182471",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/wirkung-research/hoec/tree/v1.0.0",
+      "relation": "isIdenticalTo",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://huggingface.co/wirkung/hoec",
+      "relation": "isIdenticalTo",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ]
+}

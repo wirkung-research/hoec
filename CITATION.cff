@@ -19,3 +19,5 @@ keywords:
   - anti-zeno-phase-jump
   - jacobian-rank-oracle
   - zero-float
+version: "1.0.0"
+doi: "10.5281/zenodo.25182473"

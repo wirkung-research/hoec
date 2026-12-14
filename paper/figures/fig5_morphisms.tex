@@ -1,0 +1,39 @@
+\input{style}
+\standaloneconfig{border=0pt}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  block/.style={draw=bluep,fill=bluep!4,rounded corners=1.5pt,align=center,
+    font=\small,inner sep=3pt,minimum height=1.12cm},
+  edge/.style={font=\small,fill=white,inner sep=2pt},
+  foot/.style={anchor=west,font=\small,inner sep=0pt}]
+\path[use as bounding box] (0,-.48) rectangle (14.55,6.55);
+\begin{scope}[xshift=.14cm]
+\hd{6.17}{Executable morphisms}
+\end{scope}
+\draw[silv] (.18,5.78)--(14.37,5.78);
+\node[block,minimum width=3.50cm] (s1) at (2.07,4.65)
+  {\textbf{S1}\enspace\hxx{HOEC2\_NTT64}\\lens \((d,o)\)};
+\node[block,minimum width=3.68cm] (s2) at (7.49,4.65)
+  {\textbf{S2}\enspace\hxx{MobiusUsage105}\\encoded key and bank};
+\node[block,draw=rust,fill=rust!4,minimum width=3.27cm] (branch) at (12.62,4.65)
+  {\textbf{S3}\enspace OP30 trace\\34 jumps, 34 copies};
+\draw[main,arr] (s1)--node[edge,above] {\(\Phi_{1\to2}\)}(s2);
+\draw[pulse,arr] (s2)--node[edge,above] {\(\Phi_{2\to3}\)}(branch);
+\node[block,minimum width=3.50cm] (s3) at (2.07,2.34)
+  {\textbf{S3}\enspace\hxx{RoterPunkt\_OP30}\\jump residual and \(o\)};
+\node[block,fill=white,minimum width=3.68cm] (key) at (7.49,2.34)
+  {\textbf{Key bytes}\\\(K_i(F_{d,o})\)};
+\draw[main,{Stealth[length=2mm]}-{Stealth[length=2mm]}]
+  (s1.south)--node[edge,right] {\(\Phi_{1\leftrightarrow3}\)}(s3.north);
+\draw[main,arr] (s2.south)--node[edge,right] {decode}(key.north);
+\draw[main,arr] (s3.east)--node[edge,above] {lift}
+  node[edge,below] {and format}(key.west);
+\draw[silv] (.18,1.45)--(14.37,1.45);
+\node[foot,text=bluep] at (.36,1.09) {\textbf{Key square}};
+\node[foot] at (3.20,1.09) {Equal bytes for a common lens and index. 505 B encoded, zero mismatches.};
+\node[foot,text=bluep] at (.36,.54) {\textbf{Direct lift}};
+\node[foot] at (3.20,.54) {64 steps, zero forward and return error, rank \(16\to15\), equal replays.};
+\node[foot,text=rust] at (.36,-.01) {\textbf{Bank to trace}};
+\node[foot] at (3.20,-.01) {128 steps, bounded polarity, rank \(16\to14\), zero live difference.};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,32 @@
+\input{style}
+\standaloneconfig{border=0pt}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  lead/.style={anchor=west,font=\small\bfseries,inner sep=0pt},
+  detail/.style={anchor=west,font=\small,inner sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (14.55,5.55);
+\begin{scope}[xshift=.14cm]
+\hd{5.17}{Three-fold structural obstruction}
+\end{scope}
+\draw[silv] (.18,4.78)--(14.37,4.78);
+\node[lead,text=rust] at (.39,4.46) {Obstruction};
+\node[lead,text=bluep] at (7.00,4.46) {Executable resolution};
+\foreach \y in {.20,1.51,2.82}{
+  \fill[rust!5] (.18,\y) rectangle (6.20,\y+1.16);
+  \fill[bluep!5] (6.80,\y) rectangle (14.37,\y+1.16);
+  \draw[main,arr] (6.28,\y+.58)--(6.71,\y+.58);
+}
+\node[lead] at (.39,3.64) {Floating-point FFT rounding};
+\node[detail,text=muted] at (.39,3.16) {Q24 drift in 512/512 trials, peak 73};
+\node[lead] at (7.00,3.64) {Prime-field transform over \(\mathbb F_{998244353}\)};
+\node[detail,text=muted] at (7.00,3.16) {Exact convolution and inverse, 0 ULP};
+\node[lead] at (.39,2.33) {Softmax crowd saturation};
+\node[detail,text=muted] at (.39,1.85) {Duplicate scores dilute a fixed weight};
+\node[lead] at (7.00,2.33) {Rational M\"obius polarity in Q24};
+\node[detail,text=muted] at (7.00,1.85) {Stored \(\lvert U\rvert\le16\,777\,200\), normalized \(\lvert u\rvert<1\)};
+\node[lead] at (.39,1.02) {Zeno stall and partial state writes};
+\node[detail,text=muted] at (.39,.54) {Repeated errors, unchecked publication};
+\node[lead] at (7.00,1.02) {Phase jump and SHA-256 CoW transaction};
+\node[detail,text=muted] at (7.00,.54) {Jump at streak three. Reject on seal failure.};
+\end{tikzpicture}
+\end{document}

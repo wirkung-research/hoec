@@ -1,0 +1,1262 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.02in,textheight=8.50in,centering,headheight=13pt,headsep=17pt,footskip=24pt]{geometry}
+\usepackage{graphicx,booktabs,array,xcolor}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={HOEC: Exact transforms, bounded attention, and transactional state},
+  pdfauthor={David Tom Foss},pdfsubject={A mathematical and systems monograph}}
+\definecolor{proofblue}{HTML}{174F83}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcounter{clause}
+\newcommand{\pc}[2]{\refstepcounter{clause}%
+  \ifnum\value{clause}=#1\relax\else\PackageError{HOEC}{Proof clause out of order}{}\fi
+  \label{cl:#1}\textup{\textcolor{proofblue}{\sffamily\bfseries\scriptsize P#1}}%
+  \nobreak\hspace{.38em}\textit{#2.}\enspace}
+\newcommand{\pr}[1]{\hyperref[cl:#1]{P#1}}
+\newcommand{\id}[1]{\textnormal{\texttt{\detokenize{#1}}}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{trunc}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\remn}{\operatorname{rem}}
+\newcommand{\plate}[3]{\begin{figure}[htbp]\centering
+  \includegraphics[width=14.55cm]{figures/#1.pdf}
+  \caption{#2}\label{#3}\end{figure}}
+\setlength{\textfloatsep}{12pt plus 3pt minus 2pt}
+\setlength{\intextsep}{12pt plus 3pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\raggedbottom
+\title[HOEC: exact transforms, bounded attention, and transactional state]
+ {HOEC: Exact transforms, bounded attention,\\and transactional state}
+\author{David Tom Foss}
+\address{Wirkung Inc., \texttt{wirku.ng}}
+\email{david@wirku.ng}
+\date{December 14, 2026}
+\begin{document}
+\begin{abstract}
+An inverse transform, a byte decoder, and a rejected state update pose three
+different equality tests. HOEC implements all three with integer arithmetic.
+A length-64 number-theoretic transform diagonalizes cyclic convolution over
+\(\F_{998244353}\). A context code recovers structural keys byte for byte
+while rational M\"obius updates keep signed Q24 route states strictly inside
+the unit interval. A three-head predictor couples repeated errors to sealed
+phase jumps and publishes a shadow frame subject to a binary rank test.
+We give 103 proof clauses for these mechanisms and their interfaces.
+The bridges preserve formatted keys, predictor signatures, and convolution
+residuals on their respective domains. Retaining the operator on the residual
+path gives a left inverse for the original data. The reference run records
+512 exact transform trials, zero key mismatches, and byte equality of the
+live frame after a rejected shadow.
+\end{abstract}
+\maketitle
+
+\section{Three obstructions and their observations}\label{sec:obstructions}
+
+Consider a cyclic signal \(d\), a key \(k\), and a pair of state frames
+\((L,S)\). After a convolution and its inverse, the test is equality to
+\(d\) in a residue field. After encoding and decoding, the test is equality
+to \(k\) as a byte string of prescribed length. When a shadow \(S\) fails
+validation, the test compares the complete object representation of \(L\)
+before and after the call. Each comparison gives a concrete meaning to
+\emph{exact}. Their domains determine which transformations can preserve them.
+
+Throughout, \(p=998244353\), \(N=64\), \(B=2^{24}\), and
+\(M=M_{24}=B-16=16\,777\,200\). We write \(U\) for a stored Q24 integer
+and \(u=U/B\) for its normalized value. An observation is a specified
+function from inputs, states, or execution traces to a set of values with
+equality. Some observations, such as a signature at a predictor call, are
+available during a trace. Others, such as the convolution residual, remain
+in the returned object. This distinction determines the arrows in
+Section~\ref{sec:morph}.
+
+\begin{theorem}[Three-fold structural obstruction]\label{th:obstruction}
+Three independent obstructions arise for the observations of reconstruction,
+bounded local evidence, and guarded progress.
+\begin{enumerate}
+\item Finite binary sinusoidal coefficients introduce a rounding step into
+spectral reconstruction. A field transform resolves the reconstruction
+problem on \(\F_p^N\), with exact deconvolution for unit operators.
+\item Exponential normalization couples a weight to the multiplicity of
+competing scores. A local rational update whose impulse is set by a
+structural cone keeps \(\lvert U\rvert\le M<B\) for every finite update sequence.
+\item Repeated error events can leave an iterative predictor without an
+escape action. Sequential unchecked writes can expose a partial update.
+A three-event detector requests a verified jump, checked arithmetic protects
+the weight update, and conditional shadow publication preserves the live
+bytes on rejection.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\pc{01}{A rounding witness} A 64th complex root has a power with real
+part \(1/\sqrt2\), which has no finite binary expansion. The sinusoidal
+control in Section~\ref{sec:contrast} realizes a nonidentity round trip
+using integer Q24 arithmetic. The field inverse in
+Proposition~\ref{prop:fourier} instead has a character-orthogonality proof.
+
+\pc{02}{A crowd witness} Give one item score \(a\) and \(m\) others score
+\(b\). Its softmax weight \(1/(1+m e^{b-a})\) tends to zero as \(m\)
+increases with \(a,b\) fixed. In the equal-score case the weight is exactly
+\(1/(m+1)\). A route update in Section~\ref{sec:usage} depends on its own
+register, the local rank, and the decay. Updates to a distinct register
+leave that value intact.
+
+\pc{03}{A state witness} Three successive events with a head error reach
+the detector threshold even when the predicted class repeats. A distinct
+witness places an extreme weight in the last coordinate of a proposed
+row correction. A write-as-you-go loop could alter earlier coordinates
+before that addition fails. The preflight in Proposition~\ref{prop:guard}
+precedes every write. The jump and copy rules are proved in
+Propositions~\ref{prop:jump} and~\ref{prop:frame}.
+
+\pc{04}{Independence} Take the product of a transform input, a score list,
+and an update trace. A rounding witness can be paired with a single score
+and a valid shadow. A duplicated score list can be paired with zero signal
+and a valid shadow. An overflowing proposal can be paired with zero signal
+and a single score. Each witness changes its own comparison with the other
+two fixed. This is independence of the three specifications.
+\end{proof}
+
+\plate{fig1_obstruction}{Three observation domains. The drift is measured by
+the integer sinusoidal control. The crowd comparison follows from the
+normalization formula. The state observations come from distinct jump and
+publication calls.}{fig:obstruction}
+
+The 103-proof architecture numbers the local arguments in this exposition.
+Clauses \pr{01}--\pr{04} establish the obstructions, \pr{05}--\pr{25} treat the transform,
+\pr{26}--\pr{50} the router, \pr{51}--\pr{78} the state machine, and \pr{79}--\pr{103} the
+interfaces. The compiled verifier groups its checks into three species and
+three bridges. Section~\ref{sec:receipts} gives the reference receipts in
+those six groups.
+
+\section{The prime-field species}\label{sec:ntt}
+
+The domain of \id{HOEC2_NTT64} is \(A=\F_p[X]/(X^{64}-1)\).
+Products in \(A\) wrap coefficients at degree 64. Write
+\(\omega=3^{(p-1)/64}\bmod p\) and use the forward sign convention
+\begin{equation}\label{eq:dft}
+ (Tx)_k=\sum_{j=0}^{63}x_j\omega^{jk},\qquad
+ (T^{-1}y)_j=64^{-1}\sum_{k=0}^{63}y_k\omega^{-jk}.
+\end{equation}
+Indices of vectors start at zero. Array entries throughout this section
+denote canonical representatives \(0,\ldots,p-1\) at the input to each
+one-dimensional butterfly. The lens and grid entry points reduce their
+input words to this range \cite{ntt}.
+
+\begin{proposition}[Character transform]\label{prop:fourier}
+Evaluation at the 64 powers of \(\omega\) identifies \(A\) with the
+coordinate algebra \(\F_p^{64}\). The six-stage transform evaluates this
+map and its inverse within the specified integer word widths.
+\end{proposition}
+\begin{proof}
+\pc{05}{A field certificate} Factor \(p-1=2^{23}\cdot7\cdot17\).
+Repeated squaring gives \(3^{p-1}\equiv1\bmod p\). For \(q=2,7,17\) in
+order, \(3^{(p-1)/q}\bmod p\) is \(998244352,779057549,337827833\).
+Subtracting one from each gives a number coprime to \(p\) by Euclidean
+division. For any prime divisor \(\ell\) of \(p\), the order of \(3\bmod
+\ell\) thus divides \(p-1\) and divides none of \((p-1)/q\). Its order is
+\(p-1\), whence \(\ell\ge p\). This proves primality and that \(g=3\)
+generates the multiplicative group.
+
+\pc{06}{The transform root} Since \(64\mid p-1\), the power defining
+\(\omega\) has order 64. In canonical words \(\omega=922799308\) and
+\(64^{-1}=982646785\). The negative exponent in \eqref{eq:dft} therefore
+has a field interpretation at every bin.
+
+\pc{07}{Orthogonality} The sum \(\sum_{k=0}^{63}\omega^{kt}\) is 64 if
+\(64\mid t\). Otherwise multiplication by \(1-\omega^t\) telescopes the
+sum to zero and the multiplier is invertible.
+
+\pc{08}{Inversion and multiplication} Substitution of the first formula
+of \eqref{eq:dft} into the second leaves the input coefficient by \pr{07}.
+Evaluation sends a polynomial product to pointwise products, and each
+evaluation point annihilates \(X^{64}-1\). This proves the algebra
+isomorphism.
+
+\pc{09}{The six stages} At length \(2h\), even and odd coefficient
+polynomials give the two values \(E_j+w^jO_j\) and \(E_j-w^jO_j\), where
+\(w=3^{(p-1)/(2h)}\). Bit reversal places the two length-\(h\) transforms
+in neighboring halves. Induction from length one gives the forward loop.
+Inverting each stage root and multiplying the final vector by \(64^{-1}\)
+gives the second transform in \eqref{eq:dft}.
+
+\pc{10}{Word bounds} One conditional subtraction reduces a butterfly sum
+because it is at most \(2p-2<2^{32}\). The difference branch adds \(p\)
+before subtracting when needed. A product of two canonical residues is
+less than \(p^2<2^{60}\), within the unsigned 64-bit multiplication used
+before reduction.
+\end{proof}
+
+\subsection{The lens and its inverse}
+For \(d,o\in A\), let \(C_o d=d*o\) denote cyclic convolution and
+\(F_{d,o}\) the stored outer-product field. The latter is a two-dimensional
+array, whereas the output of \(C_o\) has 64 coordinates. Figure~\ref{fig:ntt}
+shows where the reduction in dimension occurs.
+
+\plate{fig2_ntt64}{The field retains cross-frequency products. The inverse
+transform of its diagonal gives the cyclic product. The signed butterfly
+below the rule acts on a separate integer lattice.}{fig:ntt}
+
+\begin{proposition}[Grid, diagonal, and unit criterion]\label{prop:lens}
+The two-dimensional transform is invertible on every residue grid. The
+lens has \(F_{ij}=\widehat d_i\widehat o_j\) and
+\(T^{-1}\diag F=C_o d\). The map \(C_o\) is invertible precisely when
+\(\widehat o_k\ne0\) for all \(k\).
+\end{proposition}
+\begin{proof}
+\pc{11}{Tensor action} For a grid \(G\), \id{hoec_ntt64_2d} transforms
+rows and then columns. Its \((i,j)\) entry is
+\(\sum_{r,s}G_{rs}\omega^{ir+js}\). Applying the two inverse passes in
+reverse order cancels each factor by \pr{08}. Each axis supplies its own
+factor \(64^{-1}\).
+
+\pc{12}{Outer product} On separable input \(G_{rs}=d_r o_s\) the double
+sum factors. The routine \id{hoec_ntt64_apply_lens} obtains the same array
+by transforming two vectors and multiplying all pairs of bins. Thus the
+stored field has rank at most one as a matrix over \(\F_p\).
+
+\pc{13}{The diagonal} The \(k\)th diagonal entry equals
+\(\widehat d_k\widehat o_k\). Inverting it and interchanging the finite
+sums leaves the pairs with \(j+\ell=t\bmod64\), by \pr{07}. Hence
+\[
+       (C_o d)_t=\sum_{j=0}^{63}d_j\,o_{(t-j)\bmod64}.
+\]
+
+\pc{14}{Independent reference} The lens also evaluates this last sum
+directly for every \(t\), reducing after every product addition. A partial
+residue plus a product is less than \(p^2+p<2^{60}\). The maximum
+absolute difference of canonical output words is zero by \pr{13}.
+
+\pc{15}{Unit spectrum} In evaluation coordinates \(C_o\) is diagonal.
+For a nonzero bin the inverse multiplier is \(\widehat o_k^{\,p-2}\).
+Applying these multipliers to \(T(C_o d)\) and transforming back proves
+the reconstruction law of \id{hoec_ntt64_deconvolve_lens}.
+
+\pc{16}{A singular operator} Each zero bin leaves a free input
+coordinate. If there are \(z\) such bins then \(\dim\ker C_o=z\).
+The routine places zero in each missing spectral coordinate, writes \(z\)
+to the requested counter, and returns \(-2\) when \(z>0\).
+The benchmark tries offsets of \(o_0\) in a bounded eight-iteration loop.
+Adding one to \(o_0\) shifts every spectral bin by one. Reconstruction is
+conditional on the terminal spectrum.
+\end{proof}
+
+When signed integer data are embedded in \(\F_p\), the lens computes their
+ordinary cyclic product modulo \(p\). If every signed output has magnitude
+at most \((p-1)/2\), taking centered representatives recovers its integer
+value as well. For example, \(64\lVert d\rVert_\infty\lVert o\rVert_\infty
+\le(p-1)/2\) suffices by the triangle inequality. The field theorem
+applies across the full residue range.
+
+\subsection{An exact integer lattice transform}
+Let \(w\in\{4,8,16,32,64\}\). The signed coset plan indexes 256 lanes
+by two permutations and two sign vectors. With \(H_1=(1)\), put
+\[
+ H_{2h}=\begin{pmatrix}H_h&H_h\\ H_h&-H_h\end{pmatrix},\qquad
+ H=\bigoplus_{j=1}^{256/w} H_w .
+\]
+The field prime plays no role in the following inverse.
+
+\begin{proposition}[Coset lattice]\label{prop:coset}
+For an initialized plan the forward map \(U\) satisfies \(U^{\mathsf T}U=wI\).
+Its inverse on \(U\Z^{256}\) is \(U^{\mathsf T}/w\). Every signed 32-bit
+input survives the implemented round trip.
+\end{proposition}
+\begin{proof}
+\pc{17}{Index maps} The routine \id{hoec_coset_plan_init} constructs
+both permutations and signs. Let \(P_c x\) gather the column permutation, and let
+\(P_r^{\mathsf T}\) scatter to the row permutation. The two seeded shuffle
+loops exchange entries of identity arrays and hence preserve bijectivity.
+With sign diagonals \(D_i,D_o\), the forward routine computes
+\(U=P_r^{\mathsf T}D_o H D_iP_c\).
+
+\pc{18}{Block norm} Block multiplication cancels the off-diagonal terms
+of \(H_{2h}^{\mathsf T}H_{2h}\), doubling those on the diagonal. From
+\(H_1^{\mathsf T}H_1=1\) we get \(H^{\mathsf T}H=wI\). Both sign and
+permutation matrices are orthogonal, so the same identity holds for \(U\).
+
+\pc{19}{Exact division} The input to \id{hoec_coset_backward} is the
+vector \(y=Ux\) produced by \id{hoec_coset_forward}. The backward pass
+gathers by row, applies the symmetric blocks and scatters by column.
+It computes \(U^{\mathsf T}y=wx\) before division. Each lane divides
+by \(w\) with zero remainder.
+
+\pc{20}{Intermediate range} At each forward stage an entry is the sum
+of at most \(w\) signed input entries and has magnitude at most \(w2^{31}\).
+A conservative inverse bound is \(w^2 2^{31}\le2^{43}\). The signed
+64-bit scratch space therefore covers both traversals, including the
+sign change of a most-negative 32-bit input.
+\end{proof}
+
+\subsection{Syndromes and the sinusoidal control}\label{sec:contrast}
+The bridges read short projections of \(F\). For a canonical residue \(v\)
+let \(\bar v=v\) below or at \(\lfloor p/2\rfloor\) and \(\bar v=v-p\)
+above it. Write \(\remn(x,m)=x-m\tr(x/m)\), with truncation toward zero.
+
+\begin{proposition}[Syndrome and error observations]\label{prop:synd}
+The syndrome supplies eight bounded integers and sixteen field elements.
+The field comparison and the sinusoidal drift comparison have distinct
+reference vectors.
+\end{proposition}
+\begin{proof}
+\pc{21}{Eight signed bands} For band \(b\), \id{hoec_ntt64_syndrome}
+sums \((-1)^{r+c}\remn(\overline{F_{rc}},4096)\) over rows \(8b,\ldots,8b+7\)
+and all columns. The magnitude before clipping is at most \(512\cdot4095\).
+Clipping to \([-65536,65536]\) yields a valid predictor coordinate.
+
+\pc{22}{Sixteen rolling bins} In row-major order let \(v_j\) be the
+entries of a contiguous block of 256 words. The recurrence
+\(b_0=0,\ b_{j+1}=131b_j+v_j\bmod p\) evaluates the block polynomial
+at 131 by induction. Its terminal residue gives one bin per block.
+
+\pc{23}{What the control computes} The comparison extracts the low
+16 bits of each input word. A quarter-wave table of 16 Q24 cosine words
+and quadrant symmetries supply both sinusoidal coefficients. The forward
+double loop shifts each product right by 24 before summation. The inverse
+shifts each combined real term and finally divides the sum by 64.
+Thus the control evaluates direct sinusoidal sums in integer arithmetic.
+
+\pc{24}{The observed drift} For low-word input \(x\) and its control
+reconstruction \(x'\), the trial statistic is
+\(\max_j|x'_j-x_j|\). All 512 reference trials have positive drift, with
+maximum 73. The reported difference is measured in low-word input units.
+The comparator's timing is included in the integer benchmark interval.
+
+\pc{25}{The exact counters} The lens compares convolution to the direct
+residue sum and checks deconvolution against the original canonical vector.
+The grid test takes the freshly computed outer product. Its sampled grids
+thus have rank at most one by \pr{12}, while \pr{11} proves inversion on
+every grid. The grid and width-16 coset tests compare reconstructed arrays
+bytewise. All four counters reach 512/512. The reported \id{max_ulp} is
+zero, with residue-word differences for the lens and a failure increment
+for a grid mismatch. No spacing between floating-point numbers enters
+this statistic.
+\end{proof}
+
+\section{The M\"obius and Usage-105 species}\label{sec:usage}
+
+In \id{MobiusUsage105} the spatial unit is a register. Sixteen route
+registers and 64 organ registers carry signed \id{int64_t} Q24 values.
+A trained table assigns ranks to structural atoms in context. The same
+table supports a reversible key code and an update process for the bank.
+The verifier counts a polarity violation when a checked register satisfies
+\(\lvert U\rvert\ge B\).
+The branch point in Figure~\ref{fig:usage} matters when specifying the
+observable of a bridge \cite{abi,usage}.
+
+\plate{fig3_mobius_usage105}{Training supplies the ranked cones to both
+consumers. Decoding recovers complete byte strings. Route scoring uses a
+shorter token walk and retains a bounded scalar.}{fig:usage}
+
+\subsection{Rational addition and its integer realization}
+For \(u,v\in(-1,1)\) define the real law and its odds coordinate by
+\begin{equation}\label{eq:real}
+ u\oplus v=\frac{u+v}{1+uv},\qquad O(u)=\frac{1+u}{1-u}.
+\end{equation}
+For stored integers, first clip both arguments to \([-M,M]\), and use
+the resulting \(U,V\) in
+\begin{equation}\label{eq:fixed}
+ D=B+\tr(UV/B),\qquad
+ U\boxplus V=\clip_{[-M,M]}\!\left(\tr\frac{B(U+V)}{D}\right).
+\end{equation}
+The two truncations in \eqref{eq:fixed} occur at different instructions.
+Retaining both specifies the bit-level law.
+
+\begin{proposition}[Odds coordinate and bounded Q24 division]\label{prop:mob}
+Real addition in \eqref{eq:real} corresponds to positive multiplication.
+Equation~\eqref{eq:fixed} gives the result of the executable for every
+pair of input words. Its stored output has magnitude at most \(M\).
+\end{proposition}
+\begin{proof}
+\pc{26}{Interior of the interval} The denominator \(1+uv\) is positive.
+For \(s=u\oplus v\), direct multiplication gives
+\(1\pm s=(1\pm u)(1\pm v)/(1+uv)>0\). Thus \(-1<s<1\).
+
+\pc{27}{Odds multiplication} Dividing the positive expressions for
+\(1+s\) and \(1-s\) yields \(O(u\oplus v)=O(u)O(v)\).
+The inverse coordinate \(x\mapsto(x-1)/(x+1)\) maps \(\R_{>0}\)
+onto \((-1,1)\). It transfers associativity, identity zero, and inverse
+\(-u\) to the real law.
+
+\pc{28}{Equal positive pulses} A pulse \(v=1/2\) has odds 3.
+Starting at zero with no decay, \(n\) real pulses give
+\(u_n=(3^n-1)/(3^n+1)\). This solves the real saturation trajectory
+without evaluating an exponential inside the update.
+
+\pc{29}{Discrete divisor} The largest possible product magnitude is
+\((B-16)^2=B(B-32)+256\). Hence \(32\le D\le2B-32\).
+The source includes a defensive branch for \(D\le16\). The clipped input
+domain always executes the positive-divisor branch of \eqref{eq:fixed}.
+
+\pc{30}{Exact word arithmetic} The numerator has magnitude less than
+\(2B^2\), and the product \(UV\) has magnitude less than \(B^2\).
+The signed \id{__int128} operations give exact products and truncated
+quotients. Even the coarse bound \(2B^2/32\) for the quotient fits in a
+signed 64-bit word before the final clip.
+
+\pc{31}{Restoring interpretation} For an unsigned dividend prefix
+\(P=qD+r\), \(0\le r<D\), appending bit \(b\) gives \(t=2r+b<2D\).
+The quotient grows to \(2q+[t\ge D]\) and the remainder becomes
+\(t-D[t\ge D]\). Induction from the empty prefix gives restoring binary
+division. Applying the dividend sign after dividing its magnitude yields
+exactly the signed truncation in \eqref{eq:fixed}. The C expression uses
+signed 128-bit division. The restoring recurrence specifies its result
+independently of the compiler's division sequence.
+\end{proof}
+
+\begin{proposition}[Bank invariant and crowd saturation]\label{prop:bank}
+Starting from a zero bank, every finite sequence of route or organ updates
+keeps every normalized state in \([-M/B,M/B]\). The discrete law has a
+finite endpoint and depends on parenthesization.
+\end{proposition}
+\begin{proof}
+\pc{32}{Decay and closure} The retention integer \(\rho\) is clipped to
+\([0,1000]\). Decay computes \(\tr(U\rho/1000)\), whose magnitude is
+at most \(|U|\). Applying \pr{30} and the final clip restores \([-M,M]\)
+at each update. Induction gives the invariant for all registers.
+
+\pc{33}{Discrete associativity witness} Take stored integers
+\((1,1,B/2)\). The left grouping of \(\boxplus\) gives \(8388609\)
+and the right grouping gives \(8388610\), by the two divisions in
+\eqref{eq:fixed}. An implementation that conjoins a sequence by
+regrouping real odds can therefore change its last bit.
+
+\pc{34}{Finite odds} Stored odds equal
+\(\tr\!\big(B(B+U)/(B-U)\big)\). Their divisor is at least 16.
+The real quotient increases with \(U\). Its truncated endpoint values are
+\(8\) and \(B(2^{21}-1)\), respectively. The fraction stays positive
+even at \(-M\).
+
+\pc{35}{Pair score} The attention routine multiplies two stored odds
+in signed 128-bit arithmetic, shifts right by 32, and caps at \(2^{40}\).
+Two Q24 odds have 48 fractional bits before the shift, leaving 16 after
+it. \pr{34} bounds each factor below \(2^{45}\), so the product fits before
+the cap.
+
+\pc{36}{The stress route} With retention 1000, substitute \(V=B/2\) in
+\eqref{eq:fixed}. Iterating gives \(U_{12}=16777152\),
+\(U_{13}=16777194\), and \(U_{14}=M\). Substitution of \(U=M\) gives
+\(M\) again. The update counts a clamp whenever its result equals either
+endpoint. Pulses 14 through 128 therefore account for all 115 clamps in
+the receipt. The corpus then uses routes distinct from this stress route.
+\end{proof}
+
+\subsection{From bytes to a contextual alphabet}
+A key is a length together with that many bytes. The encoder resets its
+two-symbol history to \((0,0)\) at each key. Table~\ref{tab:alphabet}
+specifies the token set, including the two uses of numbers 1 through 16.
+
+\begin{table}[htbp]\centering
+\caption{Usage-105 alphabet. Hex payload atoms denote nibbles while the
+decoder is in its two-step escape state.}\label{tab:alphabet}
+\small
+\begin{tabular}{@{}rl@{}}\toprule
+Token & Interpretation\\\midrule
+0 & End of key\\
+1--95 & Printable byte \(31+t\) for token \(t\)\\
+96, 97 & Newline, tab\\
+98 & Escape followed by \(1+\text{high nibble},1+\text{low nibble}\)\\
+99--104 & \id{::}, \id{->}, \id{su}, \id{e8}, \id{h1}, \id{__}, in this order\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{proposition}[Context table]\label{prop:context}
+The byte grammar has a left inverse on its output. Each history selects
+a deterministic ranked cone with at most fifteen entries.
+\end{proposition}
+\begin{proof}
+\pc{37}{Alphabet accounting} The six two-byte symbols are tested before
+single bytes. Printable values 32 through 126 supply 95 symbols. Adding
+stop, two controls, the escape marker, and six digrams gives
+\(95+1+2+1+6=105\).
+
+\pc{38}{Byte expansion} A digram token expands to its specified two
+bytes. After 98 the decoder reads two tokens in \([1,16]\), subtracts one
+from each, and combines the high and low nibbles. These states resolve
+the overlap with printable token numbers. Each greedy encoder step
+recovers precisely the bytes it consumed, including a zero byte in a
+length-counted key.
+
+\pc{39}{Order and fallback} For the previous two tokens \(a,b\), the
+order-2 row index is \(h(a,b)=(195a+17b)\bmod4096\), implemented as
+\((195a+17b)\mathbin{\&}4095\). Both endpoints use that row if nonempty
+and otherwise use first-order row \(b\). Distinct histories can share a
+row. The shared index gives the same code choice at both endpoints.
+
+\pc{40}{Training order} Each token updates one first-order and one
+second-order count. Scanning token IDs in increasing order and inserting
+after all entries of equal or greater count retains the top fifteen
+positive counts, with ties in ascending token order. Each
+\id{HoecUsageCone} stores fifteen byte slots and a length byte. Thus
+\id{HoecUsage105Model} occupies \(16(105+4096)=67\,216\) bytes.
+\end{proof}
+
+\subsection{The prefix tree and the route walk}
+Table~\ref{tab:prefix} writes bits in the order the reader encounters them.
+In each suffix box the first bit supplies the least significant digit.
+A code for an out-of-cone atom has a seven-bit literal, even if the cone
+is empty.
+
+\begin{table}[htbp]\centering
+\caption{Rank coding in one selected cone. The final ranked group has
+seven valid ranks at full cone length.}\label{tab:prefix}
+\small
+\begin{tabular}{@{}llll@{}}\toprule
+Rank or case & Initial bits & Suffix value (bits) & Total length\\\midrule
+0 & \id{0} & none & 1\\
+1 & \id{10} & none & 2\\
+2--3 & \id{110} & \(r-2\) (1) & 4\\
+4--7 & \id{1110} & \(r-4\) (2) & 6\\
+8--14 & \id{11110} & \(r-8\) (3) & 8\\
+Absent & \id{11111} & token \(t\) (7) & 12\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{theorem}[Lossless contextual code]\label{th:codec}
+For a fixed trained model and successful encoding, decoding the resulting
+bit length recovers every key, in order, and consumes the entire stream.
+\end{theorem}
+\begin{proof}
+\pc{41}{Disjoint classes} The first zero among the first five bits
+distinguishes the ranked groups. Five ones select the literal group.
+The class words are prefix-free because the shorter ranked word ends in
+zero where the longer class word has one.
+
+\pc{42}{Ranks within a class} After \(j\) leading ones and a zero,
+the decoder reads \(\max(0,j-1)\) suffix bits. For \(j>0\) the offset
+is \(2^{j-1}\), and for \(j=0\) it is zero. This inverts every rank
+entry of Table~\ref{tab:prefix}. A rank beyond the selected cone length
+is rejected, including rank 15 at full length.
+
+\pc{43}{Literal branch} On a miss the encoder writes five ones followed
+by the token ID. Seven bits distinguish all 105 tokens. The reader
+checks the alphabet bound and hence recovers any encoded miss regardless
+of training coverage.
+
+\pc{44}{Bit packing} After each flush fewer than eight pending bits
+remain. Appending up to twelve bits fits the 32-bit accumulator. The
+writer takes its low bytes first, exactly the bit order of the reader.
+For \(b\) bits the backing stream occupies \(\lceil b/8\rceil\) bytes.
+The reference 17\,113 bits occupy 2\,140 bytes with seven padding bits.
+The decoder also uses the separately stored cone table and the bit count.
+
+\pc{45}{Synchronized context} Assume the reader has recovered a token
+prefix. Its last two tokens then select the encoder's cone by \pr{39}.
+\pr{41}--\pr{43} recover the next token, and both endpoints shift
+\((a,b)\leftarrow(b,t)\). The initial zero history starts the induction.
+At stop the reader has expanded the full key by \pr{38}, and the next key
+starts a fresh history.
+
+\pc{46}{Verification boundary} The verifier checks each expanded byte
+against the length-counted original, requires equality of lengths at stop,
+and compares its final bit position with the specified bit count. A read
+past that count fails. Thus spare bits of the final byte cannot extend a
+successful comparison.
+\end{proof}
+
+\begin{proposition}[Route observation]\label{prop:router}
+\id{hoec_usage105_route_key} is a deterministic function of the selected
+route, its incoming bank value, the trained cones, and the key. Its
+output is a bounded polarity. The reversible byte observation belongs
+to the codec.
+\end{proposition}
+\begin{proof}
+\pc{47}{Scanner boundary} The route loop uses a single marker 98 for an
+escaped byte encountered with lookahead. For a final unpaired byte, the
+pair-search index starts at zero and the lookahead test is skipped. The
+following branch therefore selects token 99 and advances past the stop
+iteration. A digram consuming the final two bytes reaches the ordinary
+stop iteration. The encoding loop of \pr{37}--\pr{38} has its own end handling.
+
+\pc{48}{Rank deltas} Let \(r\) be the search index, equal to cone length
+\(\ell\) on a miss. The branches test \(r=0\), \(r=1\), then \(r<\ell\).
+The respective deltas are \(B/4,B/8,B/16\), and the remaining case uses
+\(-B/8\). Thus a miss in a cone of length zero or one also enters a
+positive branch. The top-two counter counts this branch condition.
+
+\pc{49}{Register locality} Each step uses retention 985 on route
+\(i\bmod16\) and updates its hit count. Organ updates address
+\(i\bmod64\). The bank carries the two value arrays, sixteen route hit
+counts, and two total counters, giving \(8(16+64+16+2)=784\) bytes.
+The next local sum reads the register and the new impulse.
+
+\pc{50}{Different information content} Two distinct one-byte keys start
+the route scanner at the same history and both take the final-byte case
+in \pr{47}. With the same incoming bank and route, their returned polarities
+agree. The codec recovers the distinct bytes by Theorem~\ref{th:codec}.
+This gives a direct witness for the two observation domains.
+\end{proof}
+
+\section{The Roter-Punkt state machine}\label{sec:op}
+
+The state machine \id{RoterPunkt_OP30} has three places where a decision
+can fail. A weight correction can exceed the signed word range. A proposed
+jump can have nonpositive gain. A shadow frame can fail its seal, sequence,
+or rank condition. These failures have distinct postconditions
+\cite{op}. In particular the jump ledger records unsuccessful attempts,
+while a failed shadow publication preserves the complete live frame.
+Figure~\ref{fig:op} displays the two frame types separately.
+
+\plate{fig4_roterpunkt_op30}{The predictor and detector produce a jump
+record. A different object carries the state proposed for publication.
+The rank evidence is computed separately and supplied to the copy
+predicate. The standalone benchmark publishes one shadow after its event
+loop.}{fig:op}
+
+\subsection{Prediction and transactional arithmetic}
+Write the signature as \(s\in\Z^8\), and the eleven rows of weights as
+\(w_j\in\Z^8\). The three heads start at rows \(0,2,4\) and have arities
+\(2,2,7\). The score for local class \(c\) in head \(h\) is
+\(\langle w_{b_h+c},s\rangle\), where \(b_h\) is its starting row.
+
+\begin{proposition}[Prediction and row conservation]\label{prop:predict}
+The predictor has a deterministic class for every valid head. On a
+representable correction, the coordinatewise sum of the head's weight
+rows is invariant. The correct-class margin against the chosen wrong
+class increases by \(512\lVert s\rVert_2^2\) on the same input.
+\end{proposition}
+\begin{proof}
+\pc{51}{Signature bound} The predictor clips each coordinate at
+\(\pm65536\) before storing it. Thus the stored signature satisfies
+\(\lVert s\rVert_\infty\le 2^{16}\) even when the caller provides a
+larger 32-bit value.
+
+\pc{52}{Accumulator width} A signed 64-bit weight has magnitude at most
+\(2^{63}\). The eight-term dot product has magnitude at most
+\(8\cdot2^{63}\cdot2^{16}=2^{82}\). Casting both factors to
+\id{__int128} before multiplication keeps partial sums in range.
+
+\pc{53}{Tie order} The first class initializes the best value, even if
+every score is negative. A strict comparison replaces it on an increased
+score. Induction over the rows selects the smallest maximizing local
+class, including class zero for the zero state.
+
+\pc{54}{Update scale} On a mistake with actual class \(a\) and predicted
+class \(c\), the two row increments are \(+256s\) and \(-256s\).
+The reference integer build evaluates the scale by a signed left shift of
+eight bits. ISO C11 leaves a left shift of a negative signed operand
+undefined. The arithmetic statement for negative coordinates describes
+the target behavior of that build. The mathematical product \(256s_k\)
+fits in 64 bits for the full input bound.
+
+\pc{55}{Conservation and margin} In every coordinate the two increments
+sum to zero. On taking the dot product against \(s\), the first row gains
+\(256\sum_k s_k^2\) and the other loses that amount. Subtraction gives
+the stated margin increment. A correct prediction leaves the weights fixed.
+\end{proof}
+
+\begin{proposition}[Transactional observation]\label{prop:guard}
+For an initialized state under serialized access, a failed observation
+preserves the state bytes at call entry. A successful observation performs
+the full update for one head.
+\end{proposition}
+\begin{proof}
+\pc{56}{Before arithmetic} The routine \id{hoec_op30_observe}
+validates the head, actual and
+predicted classes, event-counter headroom, and all stored signature
+coordinates. These branches precede mutation. Starting from zero,
+\(\mathrm{hits}_h\le\mathrm{events}_h\) by induction, so event headroom
+also covers a hit increment on a correct prediction.
+
+\pc{57}{Preflight} On a mistake, \id{__builtin_add_overflow} and
+\id{__builtin_sub_overflow} check the proposed changes using local
+temporaries. All eight coordinates pass before the writes to the actual
+class, event count, or weights begin. In a serialized call the tested
+operands persist until application, so each actual row update is
+representable.
+
+\pc{58}{Late failure} The fixture puts the largest signed 64-bit weight
+in coordinate seven of the actual row and sets each signature coordinate
+to \(65536\). The positive correction fails at the last coordinate. The
+snapshot comparison covers the entire 824-byte state and yields the
+overflow-guard flag. The atomicity here is a property of the call's
+failure path under serialized access.
+\end{proof}
+
+\subsection{Streak detection and the jump ledger}
+Let \(e_i\in\{0,1,2,3\}\) count the heads in error at event \(i\).
+The detector retains a streak \(s_i\) and a 64-slot ring of recent error
+counts. Here \emph{anti-Zeno} names the finite response to repeated error
+events. The analogy with a quantum Zeno stall concerns repeated
+observation. Here the observation is a prediction error and the escape
+is a discrete ledger transition.
+
+\begin{proposition}[Three-event escape]\label{prop:jump}
+A run of \(m\) consecutive events with \(e_i>0\), starting with streak
+zero, requests \(\lfloor m/3\rfloor\) jumps. Given a valid frame,
+positive gain, valid length and representable sums, each such request
+records a verified escape.
+\end{proposition}
+\begin{proof}
+\pc{59}{Threshold recurrence} Zero error resets the counter.
+Positive error increments it. When \id{stall_streak} reaches three the
+driver requests a jump and resets the counter to zero. Grouping a positive
+run into triples leaves a remainder of zero, one, or two pending events.
+
+\pc{60}{Ledger extent} \id{HoecOp30JumpFrame} has 729 signed entries
+in each of its residual and cumulative-sum arrays. The 128-byte prefix,
+\(2\cdot729\cdot8\) array bytes, and 48 trailing bytes total 11\,840.
+A call processes its specified prefix of length \(1\le k\le729\).
+The stall driver supplies 64 entries.
+
+\pc{61}{Entry seal} Initialization clears the ledger, sets its magic
+value, and hashes its bytes after the initial 32 digest bytes. A jump
+checks the pointers and length, recomputes that digest, and checks the
+magic. Failure of an entry check precedes all counter or array writes.
+
+\pc{62}{Accepted gain} The caller supplies the gain. For positive gain
+the routine advances attempts and sequence, records strategy, increments
+accepted, adds three to the skipped count, and records \(k\). It replaces
+each active residual by the supplied delta and adds that delta to its
+sum. A new SHA-256 digest covers the resulting suffix. The driver
+supplies the positive streak as gain.
+
+\pc{63}{Rejected gain} On a valid entry with nonpositive gain the
+routine advances attempts and sequence, records strategy and rejection,
+updates residuals and sums, reseals, and returns \(-3\). Consequently
+the counters satisfy \(\mathrm{attempts}=\mathrm{accepted}+
+\mathrm{rejected}\) from initialization before wraparound. Here and in
+\pr{62} the caller supplies deltas whose cumulative signed sums fit. The
+preflight of \pr{57} applies to predictor weights.
+\end{proof}
+
+\subsection{The rank witness and the pair screen}
+The Jacobian denotes a supplied binary row matrix at this interface. The
+rank oracle takes packed rows. The caller constructs the matrix and the
+row replacements that express a dependence.
+
+\begin{proposition}[Rank and repeated pairs]\label{prop:rank}
+With valid dimensions and scratch allocation, the oracle returns the row
+rank over \(\F_2\). For a nonempty array of triples with nonzero entries,
+the pair screen flags a repeated projected byte pair on any of three axes.
+\end{proposition}
+\begin{proof}
+\pc{64}{Pivot invariant} The routine \id{hoec_op30_jacobian_rank_gf2}
+masks off columns outside the declared
+width, which ranges from 1 through 64. Column by column it exchanges a
+row containing the pivot bit into the next pivot position, then XORs it
+into every other row with that bit. These operations preserve row space
+and clear the column off its pivot. The pivot count is the dimension
+when the scan finishes. Invalid dimensions or failed allocation return
+zero, a value shared with a valid zero-rank matrix.
+
+\pc{65}{Constructed rank drop} For the standalone fixture start with
+rows \(e_r+e_{r+1}\) for \(r<15\) and \(e_{15}\) last. Their triangular
+leading bits give rank 16. Replace the last row by the XOR of rows zero
+and one. The first fifteen pivots survive, the replacement lies in their
+span, and the rank becomes 15.
+
+\pc{66}{Pair indexing} In \id{hoec_op30_pair_screen} a projected pair
+\((a,b)\) has index
+\(256(a\bmod256)+(b\bmod256)\). Its high bits select a 64-bit word and
+its low six bits a bit in that word. Separate arrays represent axes
+\((a,b),(a,c),(b,c)\). After each processed triple, its three bits have
+been set. Testing before setting detects a previous occurrence on the
+same axis.
+
+\pc{67}{Domain of the screen} Three banks of 65\,536 bits cover the
+entire byte-pair domain, with at most three probes per triple after
+allocation. Inputs differing by 256 in a coordinate can project to the
+same pair. A zero input coordinate or empty input also returns a screen
+hit by convention. The verifier exercises both a clean list and a list
+repeating the first coordinate pair.
+\end{proof}
+
+\subsection{Sealed publication and rate admission}
+Write \(L\) for the live object, \(S\) for a disjoint shadow, \(\sigma\)
+for sequence, and \(\delta\) for a supplied rank drop. Frames here are
+initialized native object representations on the reference ABI. The
+digest covers padding as well as named fields in the hashed suffix.
+
+\begin{theorem}[Conditional shadow publication]\label{prop:frame}
+For a fixed shadow and serialized access, publication replaces all bytes
+of \(L\) by \(S\) when the seal verifies, \(\sigma(S)>\sigma(L)\), and
+\(\delta_{\rm obs}\ge\delta_{\rm req}\). A failed predicate preserves
+every byte of \(L\) at call entry.
+\end{theorem}
+\begin{proof}
+\pc{68}{Seal extent} \id{HoecOp30Frame} has a 64-byte header including
+the digest, followed by its 824-byte state and eight trailing bytes.
+Sealing sets magic, sequence, byte count, version, profile hints, and
+the reserved word. SHA-256 covers bytes 32 through 895, a suffix of 864
+bytes \cite{common,api}.
+
+\pc{69}{Verification predicate} Verification checks the expected magic,
+frame size and version, then compares the recomputed digest to the stored
+32 bytes. A differing digest deterministically fails. The seal is an
+unkeyed equality check on the supplied object representation.
+
+\pc{70}{Single copy point} After shadow verification there are two
+comparisons, for sequence and the supplied drop. Every failure returns
+before the single full-frame copy. On success that copy sets all 896
+live bytes equal to the shadow. The routine consumes the caller's drop
+value. The rank oracle is a separate call.
+
+\pc{71}{Replay semantics} Copies from the same valid shadow to two
+identical eligible snapshots yield equal bytes. Presenting the same
+sequence again to an already advanced snapshot fails the strict
+comparison. Live prediction writes its working state in place between
+publications. The prepublication seal check operates on the shadow.
+
+\pc{72}{Tamper fixture} After a valid copy the verifier saves the live
+frame, seals a fresh shadow, then changes a digest byte. Recomputed and
+stored digests differ. By \pr{70} the live snapshot comparison returns
+equality. This accounts jointly for the observed copy, rejection and
+zero live difference.
+\end{proof}
+
+\begin{proposition}[Paired admission]\label{prop:gate}
+For two positive-duration baseline/candidate pairs with representable
+signed 128-bit cross products, rate admission succeeds exactly when the
+candidate has a strictly higher certificate rate in each pair.
+\end{proposition}
+\begin{proof}
+\pc{73}{Window pairing} The four \id{HoecPowerWindow} objects are ordered
+baseline zero, candidate zero, baseline one, candidate one. Each stores
+a digest, certificate and energy counts, wall time, peak power, and
+sample count in 64 bytes. Four windows and a 128-byte prefix give a
+384-byte \id{HoecOp30LiveGate}.
+
+\pc{74}{Rate comparison} In one pair write \((c_b,t_b),(c_a,t_a)\)
+for baseline and candidate. For \(t_b,t_a>0\), the integer comparison
+\(c_a t_b>c_b t_a\) is equivalent to \(c_a/t_a>c_b/t_b\). The routine
+rejects zero durations and checks both strict inequalities. Energy and
+peak power are carried as data.
+
+\pc{75}{Monotonicity scope} On success the gate copies the four windows,
+stores the supplied sequence, selects mode two, advances admissions, and
+reseals itself. Rejection precedes these writes. Monotonicity compares
+the two rates within each supplied pair. The gate stores the new sequence
+verbatim and uses the baselines furnished in that call.
+
+\pc{76}{Fixture decision} The good fixture increases both candidate
+certificate counts at equal wall times. The next fixture lowers the
+second candidate below its baseline while raising the first. \pr{74} accepts
+the first tuple and rejects the second. The admissions count consequently
+remains one.
+\end{proof}
+
+\begin{proposition}[Meaning of the event receipt]\label{prop:events}
+The quarter scores aggregate three heads per event. The escape count
+measures responses to the error streak, and the rank count measures the
+matrix supplied to the oracle.
+\end{proposition}
+\begin{proof}
+\pc{77}{Comparable predictions} The fixture derives its three labels
+from the signs of \(s_0+s_1\) and \(s_2-s_3\) (nonnegative maps to one),
+and from \(\lvert2s_4+s_5-s_6\rvert\bmod7\). It scores predictions
+before updating. The control learns on the first eight events and freezes
+its weights thereafter. Each end quarter of 256 events supplies
+\(64\cdot3=192\) predictions. The online scores are 114 and 117, with
+96 for the frozen control in the last quarter.
+
+\pc{78}{Two independent records} The 64 detected streaks provide
+64 positive gains. A final zero-gain call exercises rejection, giving
+64 accepted jumps in 65 attempts. The rank change of \pr{65} is constructed
+before these events. A separate shadow copy uses that drop after the loop.
+The receipt therefore certifies the rank of the specified rows and the
+occurrence of guarded escapes at distinct call sites.
+\end{proof}
+
+\section{Executable morphisms and the equivalence genus}\label{sec:morph}
+
+Each bridge in \cite{morph} exposes an intermediate quantity that can be
+computed on either side of an interface. The direct bridge also retains
+the 64-word operator. Specifying this side information makes its inverse
+an algebraic statement about the original data. It also distinguishes the
+two S3 outputs in Figure~\ref{fig:morph}.
+
+\plate{fig5_morphisms}{The square compares two ways to obtain the same
+formatted key for a shared lens, operator, and index. The branch at right
+evaluates bank-derived signatures in a separate S3 trace. The verifier
+uses distinct seeded fixtures for the direct and composite routes.}{fig:morph}
+
+\begin{definition}[Equality on an observation]\label{def:obs}
+For \(f:X\to O\), write \(x\sim_f x'\) if \(f(x)=f(x')\). A bridge
+\(A:X\to Y\) preserves the observations \(f:X\to O\), \(g:Y\to O\)
+when \(gA=f\). We take the target on its attained image when discussing
+equivalence. Input domains below specify a common model, index, seed or
+operator wherever their values enter the observation.
+\end{definition}
+
+\subsection{Spectral keys and bounded routes}
+Let \(\beta_j(F)\) denote rolling bin \(j\) and \(s_j(F)\) signed band
+\(j\) of \pr{21}--\pr{22}. For a lens index \(i\) let \(K_i(F)\) be the ASCII
+key built from its two-digit decimal index \(i\bmod64\) and three
+lowercase hexadecimal fields. If \(j=i\bmod16\) and \(a=i\bmod8\), the
+hex fields are
+\begin{equation}\label{eq:key}
+ \beta_j(F)\bmod2^{16},\qquad s_a(F)\bmod2^{16},\qquad
+ \beta_{(j+3)\bmod16}(F)\bmod2^8 .
+\end{equation}
+Their widths are four, four, and two hex digits. The fixed fragments
+in order are \id{spec::}, \id{->su_}, \id{__e8_}, and \id{__h1_}.
+
+\begin{theorem}[The spectral-to-route bridge]\label{th:12}
+On successful training and coding, the bitstream preserves the ordered
+list of formatted spectral keys.
+Its returned route and organ registers obey the strict interior bound.
+\end{theorem}
+\begin{proof}
+\pc{79}{Quotient criterion} If \(gA=f\), the assignment
+\([x]_f\mapsto[A(x)]_g\) is well defined since equal \(f\)-values have
+equal \(gA\)-values. Equality of the images conversely implies equality
+of \(f\)-values. Every class attained by \(A\) has a preimage by
+definition. This proves a bijection of observation quotients.
+
+\pc{80}{Canonical key} The low bits of the unsigned cast of a signed
+band give exactly the middle residue of \eqref{eq:key}. Fixed field
+widths and separators make formatting a deterministic function of the
+selected three values and the index.
+
+\pc{81}{Lens input} The routine \id{hoec_morph_s1_to_s2} takes
+\(1\le n\le256\) lenses, constructs
+each pair of vectors from the seeded generator, and reads its outer
+field. \pr{13}--\pr{14} identify the forward comparison with the direct cyclic
+product for every pair. Key construction is defined even for singular \(o\).
+
+\pc{82}{Equality in the stream} Denote the ordered keys by \(\mathbf k\),
+the trained model by \(m\), and its code and decoder by \(E_m,D_m\).
+The bridge's verification compares \(D_m E_m(\mathbf k)\) to the same
+length-counted keys. Theorem~\ref{th:codec} gives equality for the entire
+list, including its order. The stream is an intermediate object of this
+routine.
+
+\pc{83}{Transfer to the bank} Key \(i\) updates route \(i\bmod16\).
+Its first signed band contributes
+\(\tr\!\big(s_0 B/(4\cdot65536)\big)\) to organ \(i\bmod64\) with
+retention 990. \pr{21} bounds this impulse by \(B/4\), and \pr{32} gives the
+invariant for both types of register.
+
+\pc{84}{Mean polarity} The reported mean is
+\(\tr(\sum_{r=0}^{15}U_r/16)\). \pr{32} bounds the sum by \(16M\) in
+magnitude, within signed 64-bit range. The 64-lens receipt gives
+\(15\,730\,476\) for this integer mean.
+
+\pc{85}{Size of the key observation} At fixed \(i\) there are at most
+\(2^{16+16+8}=2^{40}\) different formatted keys. For a fixed unit \(o\)
+there are \(p^{64}\) choices of \(d\) with distinct convolutions. Hence
+some distinct spectral data have the same key. This bounds precisely
+what decoding the key can recover.
+
+\pc{86}{The induced equivalence} On a common model the observable
+on the stream side is its decoded list. \pr{82} and \pr{79} identify the
+quotient of input lists by their formatted keys with the attained
+decoded-key classes. The route registers are a further function of
+the keys and model. The organ registers also consume the signed band
+in \pr{83}.
+\end{proof}
+
+\subsection{Bank to predictor and jump history}
+The entry point \id{hoec_morph_s2_to_s3} transforms the bank into a trace
+of eight-dimensional signatures. Fix the step count \(T>0\) and the
+seed. Write \(U_r,V_j\) for the route and organ registers and
+\(\eta_{tk}\) for the next ten generator bits interpreted as an integer
+in \([-512,511]\) by subtracting 512. The observed signature map is
+\begin{equation}\label{eq:sig}
+ h_{tk}(U,V)=\clip_{[-65536,65536]}\!\left(
+ \left\lfloor\frac{U_{(t+k)\bmod16}\boxplus
+                    V_{(3t+k)\bmod64}}{2^{10}}\right\rfloor
+                    +\eta_{tk}\right).
+\end{equation}
+The floor represents the target's arithmetic right shift, whereas
+\(\tr\) in \eqref{eq:fixed} represents signed division.
+
+\begin{theorem}[The route-to-state bridge]\label{th:23}
+On a bounded bank, the predictor sees exactly \((h_t)_{t=0}^{T-1}\).
+The final live state retains \(h_{T-1}\). With the constructed rank
+witness and eligible successive sequences, each verified escape
+publishes a shadow and the damaged shadow at the end leaves the live
+frame bytewise equal to its snapshot.
+\end{theorem}
+\begin{proof}
+\pc{87}{Signature evaluation} The loop reads the two indices in
+\eqref{eq:sig}, applies the ABI rational sum, shifts, and adds the seeded
+offset before clipping. These are precisely the operations defining \(h\).
+\pr{32} bounds the intermediate sum. Each tested polarity has magnitude
+strictly below \(B\).
+
+\pc{88}{Stable inputs} The routine copies the input bank to a local
+object and reads its registers throughout. The model pointer is checked
+at entry. The signature loop then uses the bank and generator directly. Consequently
+identical bank registers and seed give the same signature trace even
+when the route hit counters differ.
+
+\pc{89}{Observation at the heads} Each of the three prediction calls
+stores the same clipped \(h_t\). The three labels are
+\([h_{t0}\ge0]\), \([h_{t1}+h_{t2}\ge0]\), and
+\(|h_{t3}|\bmod7\). Observation and shadow publication preserve the
+current signature. Induction over the steps yields the terminal
+signature assertion.
+
+\pc{90}{Two lost pivots} The initial rows \(r\) have a one at column
+\(r\) and also at \(r+2\) if in range. This triangular matrix has rank
+16. The bridge replaces rows 14 and 15 by the sums of rows \(0,2\)
+and \(1,3\), respectively. Rows zero through thirteen remain independent,
+and span the replacements. The oracle therefore returns 14.
+
+\pc{91}{Pairing escapes with copies} At threshold three the routine
+supplies the error ring to the initialized jump frame. Upon success it
+copies the live object to a shadow, increments its prefetch count, and
+seals with the next sequence. \pr{90} supplies drop two against the required
+one. \pr{70} therefore publishes that shadow. On the reference trace this
+gives 34 escapes and 34 publications.
+
+\pc{92}{Terminal rejection} The final comparison takes its snapshot
+after all predictor updates. A modified shadow is sealed and then its
+digest is changed. \pr{69}--\pr{70} preserve that snapshot on rejection. Together
+with \pr{87}--\pr{89} this proves preservation for both the signature trace and
+the terminal byte-equality test.
+\end{proof}
+
+\subsection{A spectral residual with a left inverse}
+Fix \(o\in A^\times\). Let \(J_o(d)\) denote the direct bridge output
+containing the jump frame, and \(R(J)\in A\) the first 64 residual slots
+reduced to canonical residues. The return map is
+\begin{equation}\label{eq:lift}
+       L_o(J)=C_o^{-1}R(J).
+\end{equation}
+Here \(o\) is retained in the spectral field object. This equation also
+specifies the side information for the vertical edge in
+Figure~\ref{fig:morph}.
+
+\begin{theorem}[The bidirectional bridge]\label{th:13}
+On the unit-operator domain, a successful direct residual write in
+\id{hoec_morph_s1_bi_s3} satisfies \(L_o(J_o(d))=d\).
+Two eligible replays of the same sealed shadow give identical frames.
+\end{theorem}
+\begin{proof}
+\pc{93}{Independent leading columns} The direct bridge sets row \(r\)
+to a low 16-bit unit vector \(e_r\), with the low sixteen bits of
+\(\beta_r\) in the high half of the 32-column row. Projection to the
+low columns proves rank 16. Replacing the last row by the XOR of rows
+zero and one leaves fifteen independent leading columns, so the drop
+is one.
+
+\pc{94}{One lens, many events} This bridge generates one pair \(d,o\).
+It perturbs the eight coordinates of its syndrome by
+\(((131t+17k)\bmod256)-128\) at step \(t\), clips them, then trains the
+heads. Thus 64 steps in its receipt count events for one spectral lens.
+The convolution buffer retains the original cyclic product throughout.
+
+\pc{95}{Residual embedding} The bridge copies each canonical word of
+\(C_o d\) into a signed 64-bit delta. Every canonical residue fits
+exactly. A positive-gain call of length 64 writes those words into the
+corresponding jump residual slots by \pr{62}. The shadow's prefetch
+increment and subsequent publication do not alter this jump object.
+
+\pc{96}{Canonical lift} Reducing each residual modulo \(p\) and adding
+\(p\) to a negative remainder implements \(R\). On the embedded
+canonical words this is the identity. Consequently \(R(J_o(d))=C_o d\).
+
+\pc{97}{Recovering the input} \pr{15} applies \(C_o^{-1}\) to the right
+side. Equation~\eqref{eq:lift} yields \(d\) in all 64 positions.
+This argument uses the full residual and the retained operator.
+Its validity does not depend on recovering a signal from eight clipped
+signature coordinates.
+
+\pc{98}{Replaying the copy} The routine seals a further shadow and
+applies it to two equal live copies. Their sequences agree and the same
+rank drop of one passes both tests. By \pr{70} their full object
+representations coincide, giving replay difference zero.
+
+\pc{99}{Parity flag} The flag is the conjunction of zero forward error,
+zero reconstruction error, zero missing spectral bins, and zero replay
+difference. \pr{14}, \pr{97}, the unit hypothesis, and \pr{98} give those four
+conditions in order. The flag is an equality predicate on this record.
+\end{proof}
+
+\begin{theorem}[Full equivalence genus on attained observations]\label{th:genus}
+The key square commutes on unit lenses. Fix a batch size, a bank-to-state
+seed, and a positive step count. The spectral batches, their attained
+banks, and the resulting S3 states have canonically equivalent quotients
+by their terminal-signature observations. The direct residual equivalence
+additionally recovers all 64 data words at fixed unit operator.
+\end{theorem}
+\begin{proof}
+\pc{100}{Commuting square} Fix \(i,o,d\) and the coding model of the
+common batch. The upper and right edges give \(D_m E_m(K_i(F_{d,o}))\).
+The left and lower edges give \(K_i(F_{L_o(J_o(d)),o})\).
+\pr{45} reduces the first expression to \(K_i(F_{d,o})\), and \pr{97} reduces the
+second to the same key. Refolding the recovered data and formatting it
+on the lower edge specifies a mathematical readout from the residual.
+
+\pc{101}{Direct image} At fixed \(o\), \(C_o\) is a bijection and \pr{96}
+identifies each stored residual with its convolution. Hence \(d\mapsto
+R(J_o(d))\) is a bijection onto \(A\), with inverse \(C_o^{-1}\).
+On the larger space of jump and predictor objects this equality compares
+classes with the same residual.
+
+\pc{102}{A shared observable} For spectral batch \(x\) let \(\mathcal B_x\)
+be the bank constructed in \pr{83}. Use \(h_{T-1}(\mathcal B_x)\) as the spectral
+observation, \(h_{T-1}(\mathcal B)\) on banks, and the final eight state
+coordinates called \id{signature} on the S3 output. \pr{83} and \pr{89} give
+both factorizations for the same seed. \pr{79} now identifies the three
+quotients with the same set of attained signatures. The observation
+takes its values in an integer vector space with coordinatewise equality.
+
+\pc{103}{Compatibility of the interfaces} The direct leg transfers
+convolution words, while the bank leg transfers rings of head-error
+counts into its jumps. \pr{95} and \pr{91} identify their respective payloads.
+The direct fixture has a rank drop of one and the bank fixture a drop
+of two. Thus the commuting key square and the common signature quotient
+use their declared readouts. Equality of complete S3 traces across these
+two calls would require another identity that the interfaces do not supply.
+\end{proof}
+
+\section{The reference execution}\label{sec:receipts}
+
+The following receipts record the reference \id{x86_64} Linux execution
+of \id{tests/verify_hoec} and its binary gate \cite{verify}. Each time is
+the elapsed interval reported by its own routine from the monotonic clock.
+An interval includes the work inside that routine, including its internal
+comparisons. The entries are single-run observations. In particular the S1
+interval includes the direct convolution reference, two-dimensional and
+coset checks, and the sinusoidal control.
+
+\begin{table}[htbp]\centering
+\caption{Reference object sizes in bytes. The ABI declares static layout
+checks and the verifier asserts all ten sizes.}\label{tab:abi}
+\small
+\begin{tabular}{@{}lr@{\qquad}lr@{}}\toprule
+Spectral and routing objects & Bytes & State and gate objects & Bytes\\\midrule
+\id{HoecNtt64Field} & 17\,408 & \id{HoecOp30State} & 824\\
+\id{HoecCosetPlan} & 1\,028 & \id{HoecOp30Frame} & 896\\
+\id{HoecUsageCone} & 16 & \id{HoecPowerWindow} & 64\\
+\id{HoecUsage105Model} & 67\,216 & \id{HoecOp30LiveGate} & 384\\
+\id{HoecMobiusBank} & 784 & \id{HoecOp30JumpFrame} & 11\,840\\
+\bottomrule\end{tabular}
+\end{table}
+
+\id{HoecNtt64Field} occupies \(4(4\cdot64+4096)\) bytes. The coset plan
+has a width word and four 256-byte arrays. In the OP30 state, weights take
+704 bytes, head counts 48, the signature 32, predictions and labels 24,
+and two counters 16. Sealed objects have 64-byte alignment \cite{api}.
+
+\subsection{Fixtures and counters}
+S1 starts at seed \id{0x202612140101}, reusing one width-16 coset plan.
+The 256 training keys cycle through eight stems with indexed suffixes.
+Every nineteenth key ends with a newline and the byte \id{0x84}. The
+verifier codes this same corpus and starts the S3 event generator at
+\id{0x202612140303} for Table~\ref{tab:species}.
+
+\begin{table}[htbp]\centering
+\caption{Species observations from the reference run. A zero live
+difference denotes equality of complete frames under the comparison.}
+\label{tab:species}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llr@{}}\toprule
+Species & Observation & Result\\\midrule
+S1 & Trials & 512\\
+ & Cyclic convolution, deconvolution & 512/512 each\\
+ & 2D transform, signed coset round trip & 512/512 each\\
+ & Maximum word error (\id{max_ulp}) & 0\\
+ & Sinusoidal Q24 peak drift (nonzero trials) & 73 (512/512)\\\midrule
+S2 & Keys, distinct atoms & 256,\enspace 46\\
+ & Model bytes, stream bytes & 67\,216,\enspace 2\,140\\
+ & Stream bits, encoded atoms & 17\,113,\enspace 8\,856\\
+ & Decode mismatches, polarity violations & 0,\enspace 0\\
+ & Maximum \(\lvert U\rvert\), crowd clamps & 16\,777\,200,\enspace 115\\\midrule
+S3 & Events, detected stalls & 256,\enspace 64\\
+ & First quarter, last quarter, frozen last quarter & 114/192,\enspace 117/192,\enspace 96/192\\
+ & Accepted jumps / attempts (rejected) & 64/65 (1)\\
+ & Binary rank before and after & \(16\to15\)\\
+ & CoW publications, tamper rejections, live difference & 1,\enspace 1,\enspace 0\\
+ & Overflow guard, gate admissions, gate rejections & 1,\enspace 1,\enspace 1\\
+\bottomrule\end{tabular}
+\end{table}
+
+Seed \id{0x11223344} generates the spectral keys. Their model and bank
+feed the predictor trace with seed \id{0x55667788}. The direct bridge
+starts fresh at \id{0x99AABBCC} and replays one shadow into two frames.
+Table~\ref{tab:bridges} counts vector pairs as lenses and predictor events as steps.
+
+\begin{table}[!htbp]\centering
+\caption{Bridge observations. Mean route polarity is a stored Q24 integer.}\label{tab:bridges}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llr@{}}\toprule
+Bridge & Observation & Result\\\midrule
+\(\Phi_{1\to2}\) & Lenses, encoded bytes & 64,\enspace 505\\
+ & NTT error, Usage-105 mismatches, polarity violations & 0,\enspace 0,\enspace 0\\
+ & Mean route polarity & 15\,730\,476\\\midrule
+\(\Phi_{2\to3}\) & Steps, escapes, CoW publications & 128,\enspace 34,\enspace 34\\
+ & Tamper rejections, live difference, polarity violations & 1,\enspace 0,\enspace 0\\
+ & Binary rank before and after & \(16\to14\)\\\midrule
+\(\Phi_{1\leftrightarrow3}\) & Steps, forward error, round-trip error & 64,\enspace 0,\enspace 0\\
+ & Binary rank before and after & \(16\to15\)\\
+ & CoW publications, replay difference, parity & 1,\enspace 0,\enspace 1\\
+\bottomrule\end{tabular}
+\end{table}
+
+\newpage
+Table~\ref{tab:time} gives the six monotonic-clock intervals. Each
+millisecond entry is the corresponding nanosecond count divided by
+\(10^6\) and rounded for display.
+
+\begin{table}[!htbp]\centering
+\caption{Elapsed time in the six reference intervals. Milliseconds are
+rounded to two decimal places.}\label{tab:time}
+\small
+\begin{tabular}{@{}lrr@{\qquad}lrr@{}}\toprule
+Species & Nanoseconds & ms & Bridge & Nanoseconds & ms\\\midrule
+S1 & 283\,713\,808 & 283.71 & \(\Phi_{1\to2}\) & 2\,844\,558 & 2.84\\
+S2 & 925\,501 & 0.93 & \(\Phi_{2\to3}\) & 2\,194\,136 & 2.19\\
+S3 & 3\,884\,641 & 3.88 & \(\Phi_{1\leftrightarrow3}\) & 156\,028 & 0.16\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{samepage}
+\subsection{Integer binary gate}
+The reference build uses the C11 language mode with compiler integer
+extensions, general-register code generation, and the flags
+\id{-mno-sse} and \id{-mno-avx}. The build gate scans disassembled
+instruction mnemonics for its hardware floating-point patterns and
+undefined symbols for its BLAS patterns. The two reported counts refer
+to these scans of the named binaries. Table~\ref{tab:gate} lists both
+results. The trigonometric reference in \pr{23} is compatible with this gate
+since its coefficients, products and shifts are integers.
+\end{samepage}
+
+\begin{table}[htbp]\centering
+\caption{Reference Zero-FP and Zero-BLAS gate.}\label{tab:gate}
+\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Binary & \id{HW_FP} & \id{BLAS}\\\midrule
+\id{libhoec.so} & 0 & 0\\
+\id{tests/verify_hoec} & 0 & 0\\
+\bottomrule\end{tabular}
+\end{table}
+
+The algebraic and systems results meet at a precise boundary. A unit
+operator makes the residual sufficient for reconstruction, a shared
+context model makes the encoded stream sufficient for key recovery, and a
+strict rank-and-sequence predicate makes a sealed shadow eligible for
+publication. Each receipt names the value actually compared at that boundary.
+
+\begin{thebibliography}{S12}
+\bibitem[A]{abi} D. T. Foss, \emph{Integer arithmetic and domain constants},
+HOEC source distribution, \id{include/hoec_abi.h}.
+\bibitem[B]{api} D. T. Foss, \emph{Species types, frame layouts, and bridge interfaces},
+HOEC source distribution, \id{include/hoec.h}.
+\bibitem[C]{common} D. T. Foss, \emph{Hash and clock routines},
+HOEC source distribution, \id{src/common.c}.
+\bibitem[S1]{ntt} D. T. Foss, \emph{Spectral lens and coset transforms},
+HOEC source distribution, \id{src/ntt64_lens.c}.
+\bibitem[S2]{usage} D. T. Foss, \emph{Structural codec and route updates},
+HOEC source distribution, \id{src/mobius_usage105.c}.
+\bibitem[S3]{op} D. T. Foss, \emph{Predictor, phase jumps, state publication, and rank checks},
+HOEC source distribution, \id{src/roter_punkt_op30.c}.
+\bibitem[T]{morph} D. T. Foss, \emph{Executable bridges},
+HOEC source distribution, \id{src/morphisms.c}.
+\bibitem[V]{verify} D. T. Foss, \emph{Verification driver and binary gate},
+HOEC source distribution, \id{tests/verify_hoec.c} and \id{Makefile}.
+\end{thebibliography}
+\ifnum\value{clause}=103\relax\else\PackageError{HOEC}{Expected 103 proof clauses}{}\fi
+\end{document}

@@ -1,0 +1,36 @@
+\input{style}
+\standaloneconfig{border=0pt}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  block/.style={draw=bluep,fill=bluep!4,rounded corners=1.5pt,align=center,
+    font=\small,minimum height=1.14cm,inner sep=3pt},
+  desc/.style={anchor=west,font=\small,inner sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (14.55,6.12);
+\begin{scope}[xshift=.14cm]
+\hd{5.76}{\hxx{HOEC2\_NTT64}}
+\end{scope}
+\draw[silv] (.18,5.36)--(14.37,5.36);
+\node[block,minimum width=2.40cm] (input) at (1.45,4.35)
+  {\hxx{data[64]}\\\hxx{op[64]}};
+\node[block,minimum width=3.10cm] (ntt) at (4.72,4.35)
+  {\textbf{64-point NTT}\\Cooley--Tukey};
+\node[block,minimum width=6.76cm] (outer) at (10.91,4.35)
+  {\textbf{\(64\times64\) outer-product field}\\
+   \(F_{ij}=\widehat d_i\,\widehat o_j\bmod p\)\\
+   \hxx{HoecNtt64Field}\enspace 17\,408 B};
+\draw[main,arr] (input)--(ntt);
+\draw[main,arr] (ntt)--(outer);
+\node[block,fill=white,minimum width=5.28cm] (conv) at (3.15,2.35)
+  {\textbf{Diagonal cyclic convolution}\\Inverse NTT of \(F_{kk}\), 512/512 exact};
+\node[block,fill=white,minimum width=6.76cm] (deconv) at (10.91,2.35)
+  {\textbf{Multiplicative inverse deconvolution}\\
+   \(\widehat c_k\,\widehat o_k^{\,p-2}\), 512/512 exact, 0 ULP};
+\draw[main,arr] (outer.south)--(10.91,3.42)-|(conv.north);
+\draw[main,arr] (conv.east)--(deconv.west);
+\draw[silv] (.18,1.43)--(14.37,1.43);
+\node[desc,text=rust] at (.36,1.05) {\textbf{Signed coset butterfly}};
+\node[desc] at (4.45,1.05) {\hxx{HoecCosetPlan}\enspace 1\,028 B\quad\(\cdot\)\quad 256 integer lanes};
+\node[desc,text=muted] at (.36,.48)
+  {Signed permutations and width-\(w\) blocks give \(U^{\mathsf T}U=wI\).};
+\end{tikzpicture}
+\end{document}

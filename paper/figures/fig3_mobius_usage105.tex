@@ -1,0 +1,33 @@
+\input{style}
+\standaloneconfig{border=0pt}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  block/.style={draw=bluep,fill=bluep!4,rounded corners=1.5pt,align=center,
+    font=\small,minimum height=1.43cm,inner sep=3pt},
+  foot/.style={anchor=west,font=\small,inner sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (14.55,5.72);
+\begin{scope}[xshift=.14cm]
+\hd{5.35}{\hxx{MobiusUsage105}}
+\end{scope}
+\draw[silv] (.18,4.96)--(14.37,4.96);
+\node[block,minimum width=3.70cm] (alpha) at (2.05,3.82)
+  {\textbf{Usage-105 alphabet}\\105 atoms, six digrams\\byte escape and stop};
+\node[block,minimum width=4.25cm] (ctx) at (7.02,3.82)
+  {\textbf{Order-2 context}\\\((195a+17b)\mathbin{\&}4095\)\\4\,096 second-order rows};
+\node[block,minimum width=4.00cm] (cone) at (12.27,3.82)
+  {\textbf{Top-15 ranks}\\\hxx{HoecUsageCone} (16 B)\\67\,216 B model};
+\draw[main,arr] (alpha)--(ctx);
+\draw[main,arr] (ctx)--(cone);
+\node[block,minimum width=5.27cm,fill=white] (codec) at (3.00,1.67)
+  {\textbf{Prefix-free coder}\\1 to 12 bits per atom\\2\,140 B, zero mismatches};
+\node[block,draw=rust,fill=rust!4,minimum width=6.22cm] (bank) at (11.15,1.67)
+  {\textbf{Q24 hyperbolic polarity}\\\hxx{HoecMobiusBank} (784 B)\\
+   \(\lvert u\rvert<1\), 115 clamps};
+\draw[main] (cone.south)--(12.27,2.76)--(11.15,2.76);
+\draw[main,arr] (11.15,2.76)-|(codec.north);
+\draw[pulse,arr] (11.15,2.76)--(bank.north);
+\fill[bluep] (11.15,2.76) circle (1.3pt);
+\node[foot,text=muted] at (.36,.43)
+  {The bit writer and route updater use the same trained cones and read the key separately.};
+\end{tikzpicture}
+\end{document}

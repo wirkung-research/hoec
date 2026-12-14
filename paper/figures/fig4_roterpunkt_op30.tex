@@ -1,0 +1,31 @@
+\input{style}
+\standaloneconfig{border=0pt}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  block/.style={draw=bluep,fill=bluep!4,rounded corners=1.5pt,align=center,
+    font=\small,minimum height=1.42cm,inner sep=3pt}]
+\path[use as bounding box] (0,0) rectangle (14.55,6.23);
+\begin{scope}[xshift=.14cm]
+\hd{5.85}{\hxx{RoterPunkt\_OP30}}
+\end{scope}
+\draw[silv] (.18,5.47)--(14.37,5.47);
+\node[block,minimum width=4.77cm] (pred) at (2.65,4.27)
+  {\textbf{Three heads \((2,2,7)\)}\\\hxx{HoecOp30State} (824 B)\\
+   final 117/192, frozen 96/192};
+\node[block,minimum width=3.15cm] (stall) at (7.19,4.27)
+  {\textbf{Stall counter}\\any head misses\\streak \(\ge3\)};
+\node[block,minimum width=4.82cm] (jump) at (11.91,4.27)
+  {\textbf{Verified phase jump}\\\hxx{HoecOp30JumpFrame} (11\,840 B)\\64 accepted in 65 attempts};
+\draw[main,arr] (pred)--(stall);
+\draw[main,arr] (stall)--(jump);
+\node[block,fill=white,minimum width=4.77cm] (rank) at (2.65,1.95)
+  {\textbf{Binary Jacobian}\\row reduction in \(\mathrm{GF}(2)\)\\rank \(16\to15\)};
+\node[block,minimum width=5.94cm] (copy) at (10.29,1.95)
+  {\textbf{SHA-256 shadow publication}\\\hxx{HoecOp30Frame} (896 B)\\valid seal, later sequence, rank test};
+\draw[main,arr] (rank.east)--(copy.west);
+\draw[aux,arr] (jump.south)--(11.91,3.10)-|(copy.north);
+\node[anchor=west,font=\small,text=rust] at (.31,.53) {\textbf{Tamper rejection}};
+\node[anchor=west,font=\small] at (3.48,.53)
+  {A changed shadow digest fails verification and gives \hxx{live\_diff} \(=0\).};
+\end{tikzpicture}
+\end{document}

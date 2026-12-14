@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software or monograph, please cite it using the metadata below."
+title: "HOEC: Exact Prime-Field Holographic Lenses, Rational Mobius Attention, and Copy-on-Write Phase-Jump Transactions"
+authors:
+  - family-names: "Foss"
+    given-names: "David Tom"
+    affiliation: "Wirkung Inc."
+    email: "david@wirku.ng"
+repository-code: "https://github.com/wirkung-research/hoec"
+url: "https://wirku.ng"
+license: "PolyForm-Noncommercial-1.0.0"
+date-released: "2026-12-14"
+keywords:
+  - number-theoretic-transform
+  - holographic-operator-encoding
+  - mobius-usage-attention
+  - usage-105
+  - copy-on-write
+  - anti-zeno-phase-jump
+  - jacobian-rank-oracle
+  - zero-float
